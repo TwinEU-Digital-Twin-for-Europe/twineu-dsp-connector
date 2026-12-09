@@ -1,4 +1,4 @@
-name: energy-dsp-connector-v2-2-3
+name: energy-dsp-connector-v2-2-4
 services:
   traefik:
     image: traefik:v3.6
@@ -60,7 +60,7 @@ services:
       - 8.8.8.8
 
   minio:
-    image: quay.io/minio/aistor/minio:latest
+    image: quay.io/minio/aistor/minio@sha256:107cf2014a9583c74c11e3cdbd6903d89c2244355886b89ce532f4ecae9c23f3
     container_name: minio
     networks:
       - network-a
@@ -83,7 +83,7 @@ services:
       - "traefik.http.services.minio.loadbalancer.server.port=9000"
 
   onenet-dsp-api-a:
-    image: mlafranca/onenet-dsp-api:1.1.9-1
+    image: mlafranca/onenet-dsp-api:1.1.10-1
     container_name: onenet-dsp-api-a
     restart: unless-stopped
     depends_on:
@@ -109,7 +109,7 @@ services:
       - "traefik.http.services.onenet-dsp-api-a.loadbalancer.server.port=30001"
 
   connector-a:
-    image: mlafranca/dsp-true-connector:0.5.0-3
+    image: mlafranca/dsp-true-connector:0.5.0-4
     container_name: connector-a
     restart: unless-stopped
     deploy:
@@ -159,7 +159,7 @@ services:
       - "traefik.http.services.connector-a.loadbalancer.server.port=8080"
 
   mongodb-a:
-    image: mongo:7.0.35
+    image: mongo:7.0.48-jammy
     container_name: mongodb-a
     restart: unless-stopped
     networks:

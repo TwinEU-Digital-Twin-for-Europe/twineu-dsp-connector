@@ -1,8 +1,8 @@
-name: energy-dsp-connector-v2-2-3
+name: energy-dsp-connector-v2-2-4
 services:
   ### minio (simulated S3 cloud storage)
   minio:
-    image: quay.io/minio/aistor/minio:latest
+    image: quay.io/minio/aistor/minio@sha256:107cf2014a9583c74c11e3cdbd6903d89c2244355886b89ce532f4ecae9c23f3
     networks:
       - network-a
     container_name: minio
@@ -20,7 +20,7 @@ services:
   ### instance a
   onenet-dsp-api-a:
     restart: unless-stopped
-    image: mlafranca/onenet-dsp-api:1.1.9-1
+    image: mlafranca/onenet-dsp-api:1.1.9-2
     container_name: onenet-dsp-api-a
     ports:
       - "30001:30001"
@@ -39,7 +39,7 @@ services:
   
   connector-a:
     restart: unless-stopped
-    image: mlafranca/dsp-true-connector:0.5.0-3
+    image: mlafranca/dsp-true-connector:0.5.0-4
     deploy:
       resources:
         limits:
@@ -82,7 +82,7 @@ services:
   mongodb-a:
     restart: unless-stopped
     container_name: mongodb-a
-    image: mongo:7.0.35
+    image: mongo:7.0.48-jammy
     networks:
       - network-a
     ports:
@@ -92,7 +92,7 @@ services:
       - mongodb-configdb_a:/data/configdb
 
   dsp-connector-ui:
-    image: gdimarco/data-space-connector-ui:2.1.9
+    image: mlafranca/data-space-connector-ui:2.1.10-1
     container_name: dsp-connector-ui
     volumes:
       - ./connector-ui/nginx-conf/ui-nginx.conf:/etc/nginx/templates/ui-nginx.conf.template
